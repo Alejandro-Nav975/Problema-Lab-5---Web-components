@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timer Component</title>
+
+  <link rel="stylesheet" href="/src/css/global.css" />
+
+  <script type="importmap">
+{
+  "imports": {
+    "lit": "https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js"
+  }
+}
+</script>
+
+
+  <script type="module" src="/library/TimerPartComponent.js"></script>
+  <script type="module" src="/library/TimerComponent.js"></script>
+  <script type="module" src="/library/TimerPlayerComponent.js"></script>
+
+  
+  <style>
+    html {
+      
+      background-color: var(--secondary-color);
+    }
+
+    #timer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    #timer-box {
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .timer-box {
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  }
+
+
+    #timer header {
+      margin-bottom: 50px;
+    }
+
+    timer-player-component {
+      --timer-component-part-color: var(--neutral-color);
+      --timer-component-part-padding: 10px;
+      --timer-component-part-box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.2);
+      --timer-component-part-border-radius: 5px;
+      --timer-component-join-padding: 10px;
+
+      --timer-player-component-color: var(--neutral-light-color);
+      --timer-player-component-button-padding: 5px 30px;
+      --timer-player-component-button-margin: 5px 10px;
+      --timer-player-component-button-border-radius: 5px;
+      --timer-player-component-play-color: var(--primary-lightest-color);
+    }
+
+    .timer-player-component_status {
+    color: var(--timer-player-component-status-color, #bf9c73);
+    font-size: 1.2rem;
+    text-align: center;
+    margin: 10px 0;
+    font-weight: bold;
+    }
+
+    .volver {
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #d8b485;
+    margin-bottom: 1rem;
+    align-self: flex-start;
+    text-decoration: underline;
+}
+
+  </style>
+</head>
+<body>
+  <div id="timer">
+    <header>
+      <h1>Timer Component</h1>
+      <a href="http://127.0.0.1:5500/index.html" class="volver">&lt; Volver</a>
+    </header>
+
+  <timer-player-component
+  play-btn
+  pause-btn
+  reset-btn
+  end-msg="¡Ready!"
+  enable-events>
+  
+  <timer-component
+    start="1500"
+    limit="0"
+    format="HH:MM:SS"
+    reverse
+    join=":">
+  </timer-component>
+</timer-player-component>
+
+
+  </div>
+  <script type="module" src="./index.js"></script>
+</body>
+</html>
